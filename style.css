@@ -1,0 +1,948 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    border: none;
+    outline: none;
+    scroll-behavior: smooth;
+    font-family: "Poppins", sans-serif;
+}
+
+/* === TEMA GELAP (DEFAULT - ASLI) === */
+:root {
+    --bg-color: #080808;
+    --second-bg-color: #131313;
+    --text-color: white;
+    --main-color: aqua;
+    --header-bg: rgba(0, 0, 0, 0.3);
+    --card-bg: rgba(0, 0, 0, 0.3);
+    --mobile-nav-bg: rgba(0, 0, 0, 0.9);
+    --btn-text-color: black;
+    --btn-secondary-bg: black;
+}
+
+/* === TEMA TERANG (LIGHT MODE) === */
+[data-theme="light"] {
+    --bg-color: #f8fafc;
+    --second-bg-color: #e2e8f0;
+    --text-color: #0f172a;
+    --main-color: #0284c7;
+    --header-bg: rgba(248, 250, 252, 0.85);
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --mobile-nav-bg: rgba(248, 250, 252, 0.96);
+    --btn-text-color: #ffffff;
+    --btn-secondary-bg: #ffffff;
+}
+
+html {
+    font-size: 62.5%;
+    overflow-x: hidden;
+}
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.6s ease, color 0.5s ease;
+}
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 2rem 9%;
+    background: var(--header-bg);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    width: 100%;
+    transition: background-color 0.5s ease;
+}
+.logo {
+    font-size: 3rem;
+    color: var(--text-color);
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+.logo:hover {
+    transform: scale(1.1);
+}
+.logo span {
+    text-shadow: 0 0 25px var(--main-color);
+}
+[data-theme="light"] .logo span {
+    text-shadow: none;
+}
+.navbar {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+.navbar a {
+    font-size: 1.8rem;
+    color: var(--text-color);
+    margin-left: 4rem;
+    font-weight: 500;
+    transition: 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+.navbar a:hover,
+.navbar a.active {
+    color: var(--main-color);
+    border-bottom: 3px solid var(--main-color);
+}
+
+/* === WADAH TOMBOL TEMA & BURGER MENU === */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-left: 3.5rem;
+}
+.theme-btn {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background: transparent;
+    border: 2px solid var(--main-color);
+    color: var(--main-color);
+    font-size: 2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s ease;
+    flex-shrink: 0;
+}
+.theme-btn:hover {
+    background: var(--main-color);
+    color: var(--btn-text-color);
+    box-shadow: 0 0 15px var(--main-color);
+    transform: rotate(20deg);
+}
+
+#menu-icon {
+    font-size: 3.6rem;
+    color: var(--main-color);
+    display: none;
+    cursor: pointer;
+}
+section {
+    min-height: 100vh;
+    padding: 10rem 9% 10rem;
+    transition: background-color 0.6s ease;
+}
+.home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8rem;
+}
+.home-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    justify-content: center;
+}
+span {
+    color: var(--main-color);
+}
+.logo span {
+    color: var(--main-color);
+}
+.home-content h3 {
+    margin-bottom: 2rem;
+    margin-top: 1rem;
+    font-size: 3.5rem;
+}
+.home-content h1 {
+    font-size: 7rem;
+    font-weight: 700;
+    margin-top: 1.5rem;
+    line-height: 1;
+}
+
+/* === FOTO PROFIL ORBIT ROTASI SIANG & MALAM === */
+.home-img {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+}
+.home-img img {
+    position: relative;
+    width: 32vw;
+    border-radius: 50%;
+    box-shadow: 0 0 25px var(--main-color);
+    cursor: pointer;
+    transition: box-shadow 0.5s ease-in-out;
+}
+.home-img img:hover {
+    box-shadow: 0 0 25px var(--main-color),
+                0 0 50px var(--main-color),
+                0 0 100px var(--main-color);
+}
+[data-theme="light"] .home-img img {
+    box-shadow: 0 10px 30px rgba(2, 132, 199, 0.35);
+}
+[data-theme="light"] .home-img img:hover {
+    box-shadow: 0 15px 45px rgba(2, 132, 199, 0.55);
+}
+
+/* Gelap ke Terang: Bulan naik ke kanan atas -> Matahari terbit dari kanan bawah */
+.home-img.sun-rising img {
+    animation: cycleToDay 1.3s cubic-bezier(0.25, 1, 0.35, 1) forwards;
+}
+
+/* Terang ke Gelap: Matahari naik ke kanan atas -> Bulan terbit dari kanan bawah */
+.home-img.sun-setting img {
+    animation: cycleToNight 1.3s cubic-bezier(0.25, 1, 0.35, 1) forwards;
+}
+
+@keyframes cycleToDay {
+    /* Fase 1: Bulan (gelap) bergerak naik ke kanan atas & menghilang */
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+        box-shadow: 0 0 25px aqua;
+    }
+    22% {
+        transform: translate(65px, -110px) scale(0.9);
+        opacity: 0.85;
+        box-shadow: 0 0 35px aqua;
+    }
+    44% {
+        transform: translate(185px, -250px) scale(0.72);
+        opacity: 0;
+    }
+    /* Fase 2: Pindah ke kanan bawah lalu Matahari (terang) naik ke tengah */
+    46% {
+        transform: translate(185px, 250px) scale(0.72);
+        opacity: 0;
+        filter: brightness(0.85) sepia(0.3);
+        box-shadow: 0 0 45px rgba(0, 255, 255, 0.6);
+    }
+    75% {
+        transform: translate(50px, 95px) scale(0.93);
+        opacity: 0.95;
+        filter: brightness(1.08);
+        box-shadow: 0 0 55px rgba(0, 255, 255, 0.6),
+                    0 0 95px rgba(0, 255, 255, 0.6);
+    }
+    100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+        filter: brightness(1);
+        box-shadow: 0 10px 30px rgba(2, 132, 199, 0.35);
+    }
+}
+
+@keyframes cycleToNight {
+    /* Fase 1: Matahari (terang) bergerak naik ke kanan atas & menghilang */
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+        box-shadow: 0 0 40px rgba(0, 255, 255, 0.6);
+    }
+    22% {
+        transform: translate(65px, -110px) scale(0.9);
+        opacity: 0.85;
+        filter: brightness(0.9) sepia(0.25);
+        box-shadow: 0 0 50px rgba(0, 255, 255, 0.6),
+                    0 0 85px rgba(0, 255, 255, 0.6);
+    }
+    44% {
+        transform: translate(185px, -250px) scale(0.72);
+        opacity: 0;
+    }
+    /* Fase 2: Pindah ke kanan bawah lalu Bulan (gelap) naik ke tengah */
+    46% {
+        transform: translate(185px, 250px) scale(0.72);
+        opacity: 0;
+        filter: brightness(1);
+        box-shadow: 0 0 35px rgba(0, 255, 255, 0.6);
+    }
+    75% {
+        transform: translate(50px, 95px) scale(0.93);
+        opacity: 0.95;
+        box-shadow: 0 0 45px rgba(0, 255, 255, 0.85),
+                    0 0 85px rgba(0, 255, 255, 0.45);
+    }
+    100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+        box-shadow: 0 0 25px var(--main-color);
+    }
+}
+
+.home-content p {
+    font-size: 1.6rem;
+    font-weight: 500;
+    line-height: 1.8;
+    max-width: 1000px;
+}
+.social-icons a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    background: transparent;
+    border: 2px solid var(--main-color);
+    font-size: 2.5rem;
+    border-radius: 50%;
+    color: var(--main-color);
+    margin: 3rem 1.5rem 3rem 0;
+    transition: 0.3s ease;
+}
+.social-icons a:hover {
+    color: var(--btn-text-color);
+    transform: scale(1.3) translateY(-5px);
+    box-shadow: 0 0 25px var(--main-color);
+    background-color: var(--main-color);
+}
+.btn {
+    display: inline-block;
+    padding: 1rem 2.8rem;
+    background: var(--main-color);
+    box-shadow: 0 0 25px var(--main-color);
+    border-radius: 4rem;
+    font-size: 1.6rem;
+    color: var(--btn-text-color);
+    border: 2px solid transparent;
+    letter-spacing: 0.1rem;
+    font-weight: 600;
+    transition: 0.3s ease-in-out;
+    cursor: pointer;
+}
+.btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 50px var(--main-color);
+}
+[data-theme="light"] .btn {
+    box-shadow: 0 4px 15px rgba(2, 132, 199, 0.35);
+}
+[data-theme="light"] .btn:hover {
+    box-shadow: 0 6px 25px rgba(2, 132, 199, 0.55);
+}
+.btn-grup {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+.btn-grup a:nth-of-type(2) {
+    background-color: var(--btn-secondary-bg);
+    color: var(--main-color);
+    border: 2px solid var(--main-color);
+    box-shadow: 0 0 25px transparent;
+}
+.btn-grup a:nth-of-type(2):hover {
+    box-shadow: 0 0 25px var(--main-color);
+    background-color: var(--main-color);
+    color: var(--btn-text-color);
+}
+.text-animation {
+    font-size: 34px;
+    font-weight: 600;
+    min-width: 280px;
+}
+.text-animation span {
+    position: relative;
+}
+.text-animation span::before {
+    content: "";
+    color: var(--main-color);
+    animation: words 20s infinite;
+}
+.text-animation span::after {
+    content: "";
+    background-color: var(--bg-color);
+    position: absolute;
+    width: calc(100% + 8px);
+    height: 100%;
+    border-left: 3px solid var(--bg-color);
+    right: -8px;
+    animation: cursor 0.6s infinite, typing 20s steps(14) infinite;
+    transition: background-color 0.6s ease;
+}
+
+@keyframes cursor {
+    to {
+        border-left: 2px solid var(--main-color);
+    }
+}
+@keyframes words {
+    0%, 35% {
+        content: "TRK Polije Student";
+    }
+    36%, 75% {
+        content: "Junior Technical Support";
+    }
+    76%, 100% {
+        content: "Web & IoT Developer";
+    }
+}
+@keyframes typing {
+    10%, 15%, 30%, 35%, 50%, 55%, 70%, 75%, 90%, 95% {
+        width: 0;
+    }
+    5%, 20%, 25%, 40%, 45%, 60%, 65%, 80%, 85% {
+        width: calc(100% + 8px);
+    }
+}
+
+.about {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8rem;
+    background: var(--second-bg-color);
+}
+.about-img img {
+    width: 32vw;
+    border-radius: 50%;
+    box-shadow: 0 0 25px var(--main-color);
+    cursor: pointer;
+    transition: 0.4s ease-in-out;
+}
+.about-img img:hover {
+    box-shadow: 0 0 25px var(--main-color),
+                0 0 50px var(--main-color),
+                0 0 100px var(--main-color);
+}
+[data-theme="light"] .about-img img {
+    box-shadow: 0 10px 30px rgba(2, 132, 199, 0.35);
+}
+[data-theme="light"] .about-img img:hover {
+    box-shadow: 0 15px 45px rgba(2, 132, 199, 0.55);
+}
+.heading {
+    text-align: center;
+    font-size: 6rem;
+    margin-bottom: 3rem;
+}
+.about-content {
+    text-align: left;
+}
+.about-content h2 {
+    text-align: left;
+    line-height: 1.5;
+}
+.about-content h3 {
+    font-size: 2.6rem;
+    margin-bottom: 1.5rem;
+}
+.about-content p {
+    font-size: 1.7rem;
+    margin: 0 0 2rem;
+    line-height: 1.8;
+    text-align: justify;
+}
+.about-content .btn {
+    margin-top: 1rem;
+}
+.about-content .text-animation span::after {
+    background-color: var(--second-bg-color);
+}
+
+/* === BAGIAN SKILLS === */
+.skills {
+    background: var(--bg-color);
+}
+.skills .heading {
+    margin-bottom: 5rem;
+}
+.skills-container {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+.skill-item {
+    width: 100%;
+}
+.skill-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+.skill-header h3 {
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+.skill-header span {
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--text-color);
+}
+.skill-bar {
+    width: 100%;
+    height: 1.5rem;
+    background-color: var(--second-bg-color);
+    border-radius: 1rem;
+    border: 2px solid var(--main-color);
+    padding: 2px;
+    overflow: hidden;
+}
+.skill-progress {
+    width: var(--progress);
+    height: 100%;
+    background-color: var(--main-color);
+    border-radius: 0.8rem;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1.5s ease-out;
+}
+.skill-item.animate .skill-progress {
+    transform: scaleX(1);
+}
+
+/* === BAGIAN PROJECT (DESKTOP TETAP NORMAL) === */
+.project {
+    background: var(--second-bg-color);
+}
+.project-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+}
+.project-card {
+    background-color: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--main-color);
+    border-radius: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    padding: 3rem;
+    gap: 1.5rem;
+    box-shadow: 0 0 5px var(--main-color);
+    transition: 0.4s ease;
+}
+.project-card:hover {
+    box-shadow: 0 0 25px var(--main-color),
+                0 0 50px var(--main-color);
+    transform: scale(1.02);
+}
+[data-theme="light"] .project-card {
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+}
+[data-theme="light"] .project-card:hover {
+    box-shadow: 0 12px 30px rgba(2, 132, 199, 0.25);
+}
+.project-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 2rem;
+    margin-bottom: 1rem;
+}
+.project-card h3 {
+    font-size: 2.5rem;
+}
+.project-desc-wrap {
+    width: 100%;
+}
+.project-card p.project-desc {
+    font-size: 1.6rem;
+    line-height: 1.6;
+}
+.read-more-btn {
+    display: none;
+}
+
+/* === BAGIAN CONTACT & FOOTER === */
+.contact {
+    background-color: var(--bg-color);
+}
+.contact h2 {
+    margin-bottom: 3rem;
+    color: var(--text-color);
+}
+.contact form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    margin: 5rem auto;
+    text-align: center;
+    max-width: 800px;
+}
+.contact form .input-group {
+    display: flex;
+    gap: 2rem;
+    width: 100%;
+}
+.contact form .input-box {
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    gap: 3rem;
+}
+.contact form .input-box input, 
+.contact form .input-group-2 textarea {
+    width: 100%;
+    padding: 1.5rem;
+    font-size: 1.6rem;
+    color: var(--text-color);
+    background: var(--second-bg-color);
+    border-radius: 1rem;
+    border: 2px solid var(--main-color);
+    resize: none;
+}
+[data-theme="light"] .contact form .input-box input,
+[data-theme="light"] .contact form .input-group-2 textarea {
+    background: #ffffff;
+}
+.contact form .input-group-2 {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+.contact form .btn {
+    margin-top: 2rem;
+    align-self: center;
+}
+.footer {
+    position: relative;
+    bottom: 0;
+    width: 100%;
+    padding: 40px 0;
+    background-color: var(--second-bg-color);
+}
+.footer .social {
+    text-align: center;
+    padding-bottom: 25px;
+    color: var(--main-color);
+}
+.footer .social a {
+    font-size: 25px;
+    color: var(--main-color);
+    border: 2px solid var(--main-color);
+    width: 42px;
+    height: 42px;
+    line-height: 42px;
+    display: inline-block;
+    text-align: center;
+    border-radius: 50%;
+    margin: 0 10px;
+    transition: 0.3s ease;
+}
+.footer .social a:hover {
+    transform: scale(1.2) translateY(-10px);
+    background-color: var(--main-color);
+    color: var(--btn-text-color);
+    box-shadow: 0 0 25px var(--main-color);
+}
+.footer ul {
+    margin-top: 0;
+    padding: 0;
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 0;
+    text-align: center;
+}
+.footer ul li a {
+    color: var(--text-color);
+    border-bottom: 3px solid transparent;
+    transition: 0.3s ease;
+}
+.footer ul li a:hover {
+    border-bottom: 3px solid var(--main-color);
+}
+.footer ul li {
+    display: inline-block;
+    padding: 0 15px;
+}
+.footer .copyright {
+    margin-top: 50px;
+    text-align: center;
+    font-size: 16px;
+    color: var(--text-color);
+}
+::-webkit-scrollbar {
+    width: 15px;
+}
+::-webkit-scrollbar-thumb {
+    background-color: var(--main-color);
+}
+::-webkit-scrollbar-track {
+    background-color: var(--bg-color);
+    width: 50px;
+}
+
+/* === MEDIA QUERIES UNTUK RESPONSIVE === */
+@media(max-width:1200px) {
+    html {
+        font-size: 55%;
+    }
+    .home {
+        gap: 4rem;
+    }
+}
+
+@media(max-width:991px) {
+    header {
+        padding: 2rem 3%;
+    }
+    section {
+        padding: 10rem 3% 2rem;
+    }
+    .home {
+        gap: 2rem;
+    }
+    .about {
+        gap: 4rem;
+    }
+    .footer {
+        padding: 2rem 3%;
+    }
+}
+
+/* === KHUSUS TAMPILAN HP / TABLET KECIL === */
+@media(max-width:895px) {
+    .header {
+        padding: 1.8rem 4%;
+    }
+    .logo {
+        font-size: 2.2rem;
+        line-height: 1.2;
+    }
+    .header-actions {
+        margin-left: auto;
+        gap: 1.2rem;
+    }
+    .theme-btn {
+        width: 3.6rem;
+        height: 3.6rem;
+        font-size: 1.8rem;
+    }
+    #menu-icon {
+        display: block;
+    }
+    .navbar {
+        position: absolute;
+        top: 100%;
+        right: -100%;
+        width: 55%;
+        padding: 1rem 3%;
+        background: var(--mobile-nav-bg);
+        backdrop-filter: blur(20px);
+        border-bottom-left-radius: 2rem;
+        border-left: 2px solid var(--main-color);
+        border-bottom: 2px solid var(--main-color);
+        display: block;
+        text-align: center;
+        transition: right 0.4s ease;
+    }
+    .navbar.active {
+        right: 0;
+    }
+    .navbar a {
+        display: block;
+        font-size: 2rem;
+        margin: 2.5rem 0;
+        color: var(--text-color);
+        text-align: center;
+    }
+    .home {
+        flex-direction: column-reverse;
+        margin: 5rem 0;
+        gap: 3rem;
+    }
+    .home-content {
+        align-items: center;
+        text-align: center;
+    }
+    .home-img {
+        margin-top: 4rem;
+    }
+    .home-img img {
+        width: 56vw;
+    }
+    .about {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 8rem 5% 6rem;
+    }
+    .about-content h2 {
+        text-align: center;
+    }
+    .about-content h3 {
+        text-align: center;
+    }
+    .about-content p {
+        font-size: 1.55rem;
+        line-height: 1.75;
+        text-align: justify;
+        margin-bottom: 1.8rem;
+    }
+    .about-content .btn {
+        display: block;
+        width: fit-content;
+        margin: 2.5rem auto 0;
+    }
+    .about-img img {
+        width: 52vw;
+        margin-top: 2rem;
+    }
+
+    /* PROJECT 2 KOLOM DI HP DENGAN TINGGI KOTAK TETAP + SCROLLABLE READ MORE */
+    .project {
+        padding: 8rem 4% 6rem;
+    }
+    .project-box {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.4rem;
+        align-items: stretch;
+    }
+    .project-card {
+        padding: 1.5rem 1.2rem;
+        border-radius: 2rem;
+        gap: 0.9rem;
+        height: 365px; /* Tinggi kotak dikunci supaya proporsional & tidak memanjang */
+    }
+    .project-card img {
+        height: 110px;
+        border-radius: 1.2rem;
+        margin-bottom: 0.2rem;
+        flex-shrink: 0;
+    }
+    .project-card h3 {
+        font-size: 1.55rem;
+        line-height: 1.25;
+        flex-shrink: 0;
+    }
+    .project-desc-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+    }
+    .project-card p.project-desc {
+        font-size: 1.22rem;
+        line-height: 1.45;
+        max-height: 5.8em; /* Sekitar 4 baris saat tertutup */
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        text-align: center;
+    }
+    /* Saat Baca Selengkapnya diklik: kotak tetap, teks bisa di-scroll */
+    .project-card.expanded p.project-desc {
+        max-height: 105px;
+        overflow-y: auto;
+        padding-right: 4px;
+    }
+    .project-card.expanded p.project-desc::-webkit-scrollbar {
+        width: 3px;
+    }
+    .project-card.expanded p.project-desc::-webkit-scrollbar-thumb {
+        background-color: var(--main-color);
+        border-radius: 4px;
+    }
+    .read-more-btn {
+        display: inline-block;
+        margin-top: 0.4rem;
+        background: transparent;
+        color: var(--main-color);
+        font-size: 1.15rem;
+        font-weight: 600;
+        text-decoration: underline;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+    .project-card .btn {
+        padding: 0.7rem 1.5rem;
+        font-size: 1.2rem;
+        flex-shrink: 0;
+    }
+
+    .contact form .input-group {
+        flex-direction: column;
+        gap: 0;
+    }
+    .contact form .input-box {
+        width: 100%;
+    }
+}
+
+@media (max-width: 450px) {
+    html {
+        font-size: 50%;
+    }
+    .logo {
+        font-size: 2rem;
+    }
+    .home-content h1 {
+        font-size: 5.2rem;
+    }
+    .navbar {
+        width: 100%;
+    }
+    .contact form {
+        margin: 2rem auto;
+    }
+}
+
+/* ==================== PRELOADER STYLE ==================== */
+#preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #1a1a1a;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.75s ease;
+}
+
+.loader {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #3498db;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 2s linear infinite;
+  margin-bottom: 10px;
+}
+
+#preloader p {
+  color: #f3f3f3;
+  font-size: 1.2rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.preloader-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ==================== KONTEN UTAMA STYLE ==================== */
+.content-hidden {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+
+.content-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
