@@ -29,7 +29,7 @@ menuIcon.onclick = () => {
 };
 
 
-// --- Kode Switch Tema + Lingkaran Foto Matahari Terbit / Terbenam ---
+// --- Kode Switch Tema + Lingkaran Foto Orbit Siang / Malam ---
 const themeToggle = document.getElementById('theme-toggle');
 const themeIcon = document.getElementById('theme-icon');
 const rootElement = document.documentElement;
@@ -51,7 +51,7 @@ function triggerPhotoSolar(type) {
     clearTimeout(sunTimer);
     sunTimer = setTimeout(() => {
         heroSun.classList.remove('sun-rising', 'sun-setting');
-    }, 1250);
+    }, 1400);
 }
 
 themeToggle.addEventListener('click', () => {
@@ -81,24 +81,20 @@ document.querySelectorAll('.read-more-btn').forEach(btn => {
 });
 
 
-// --- Kode untuk Animasi Skill Bar saat Scroll ---
-const observer = new IntersectionObserver((entries) => {
+// --- Animasi Scroll Reveal untuk Semua Section ---
+const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
         if (entry.isIntersecting) {
-            const skillItems = entry.target.querySelectorAll('.skill-item');
-            skillItems.forEach(item => {
-                item.classList.add('animate');
-            });
+            entry.target.classList.add('active');
         }
     });
 }, {
-    threshold: 0.2
+    threshold: 0.15
 });
 
-const skillsSection = document.querySelector('#skills');
-if (skillsSection) {
-    observer.observe(skillsSection);
-}
+document.querySelectorAll('.reveal').forEach((el) => {
+    revealObserver.observe(el);
+});
 
 
 // --- Preloader ---
