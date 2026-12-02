@@ -114,3 +114,24 @@ window.onload = function() {
 
   }, 300);
 };
+// --- Submit Form Contact Tanpa Reload & Tanpa Halaman 404 ---
+const contactForm = document.querySelector('form[name="contact-portofolio"]');
+if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const formData = new FormData(contactForm);
+
+        fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(formData).toString()
+        })
+        .then(() => {
+            alert('Terima kasih! Pesan kamu sudah terkirim ke Hafizh.');
+            contactForm.reset();
+        })
+        .catch(() => {
+            alert('Maaf, gagal mengirim pesan. Coba lagi ya.');
+        });
+    });
+}
