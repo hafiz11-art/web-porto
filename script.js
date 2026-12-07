@@ -28,6 +28,13 @@ menuIcon.onclick = () => {
     navbar.classList.toggle('active');
 };
 
+navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+        menuIcon.classList.remove('bx-x');
+        navbar.classList.remove('active');
+    });
+});
+
 
 // --- Kode Switch Tema + Lingkaran Foto Orbit Siang / Malam ---
 const themeToggle = document.getElementById('theme-toggle');
@@ -114,6 +121,8 @@ window.onload = function() {
 
   }, 300);
 };
+
+
 // --- Submit Form Contact Tanpa Reload & Tanpa Halaman 404 ---
 const contactForm = document.querySelector('form[name="contact-portofolio"]');
 if (contactForm) {
@@ -135,3 +144,39 @@ if (contactForm) {
         });
     });
 }
+
+
+// --- Modal Pop-up Video Projek TA ---
+const taModal = document.getElementById('ta-modal');
+const openTaBtn = document.getElementById('open-ta-modal');
+const closeTaBtn = document.getElementById('close-ta-modal');
+const closeTaBackdrop = document.getElementById('close-ta-backdrop');
+const taVideo = document.getElementById('ta-demo-video');
+
+function closeTaModal() {
+    if (!taModal) return;
+    taModal.classList.remove('show');
+    taModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (taVideo) {
+        taVideo.pause();
+        taVideo.currentTime = 0;
+    }
+}
+
+if (openTaBtn && taModal) {
+    openTaBtn.addEventListener('click', () => {
+        taModal.classList.add('show');
+        taModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    });
+}
+
+if (closeTaBtn) closeTaBtn.addEventListener('click', closeTaModal);
+if (closeTaBackdrop) closeTaBackdrop.addEventListener('click', closeTaModal);
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && taModal && taModal.classList.contains('show')) {
+        closeTaModal();
+    }
+});

@@ -219,6 +219,7 @@
             <h2 class="heading reveal">Featured <span>Projects</span></h2>
 
             <div class="project-box">
+                <!-- PROYEK 1: SELESAI -->
                 <div class="project-card reveal">
                     <img src="image/WhatsApp Image 2026-01-29 at 21.06.57.jpeg" alt="Website Kelas 12 TKJ 2">
                     <h3>Website Kelas 12 TKJ 2</h3>
@@ -237,6 +238,7 @@
                     </div>
                 </div>
 
+                <!-- PROYEK 2: SELESAI (POP-UP TABEL VIDEO) -->
                 <div class="project-card reveal">
                     <img src="image/tugas TA.jpg" alt="Smart Lighting Sound Sensor">
                     <h3>Sound-Activated Smart Lighting</h3>
@@ -246,48 +248,38 @@
                         <span>Relay 220V</span>
                     </div>
                     <div class="project-desc-wrap">
-                        <p class="project-desc">Prototipe sistem kendali lampu otomatis berbasis sensor suara menggunakan mikrokontroler Arduino Uno, modul sensor mikrofon KY-037, dan modul relay untuk mengontrol lampu AC 220V secara responsif sebagai proyek kuliah semester awal Teknologi Rekayasa Komputer.</p>
+                        <p class="project-desc">Prototipe sistem kendali lampu otomatis berbasis sensor suara menggunakan mikrokontroler Arduino Uno, modul sensor mikrofon KY-037, dan modul relay untuk mengontrol lampu AC 220V secara responsif sebagai proyek Tugas Akhir semester.</p>
                         <button type="button" class="read-more-btn">Baca selengkapnya</button>
                     </div>
                     <div class="project-actions">
-                        <a href="#contact" class="btn">Detail</a>
+                        <button type="button" class="btn" id="open-ta-modal">View</button>
                         <a href="https://github.com/hafiz11-art" target="_blank" class="repo-btn" aria-label="GitHub Repo"><i class='bx bxl-github'></i></a>
                     </div>
                 </div>
 
-                <div class="project-card reveal">
-                    <img src="https://placehold.co/400x300/080808/00ffff?text=Portal+HIMA+TRK" alt="Portal Web HIMA TRK Polije">
-                    <h3>Portal Web HIMA TRK Polije</h3>
-                    <div class="project-tags">
-                        <span>HTML/CSS</span>
-                        <span>JavaScript</span>
-                        <span>UI/UX</span>
+                <!-- PROYEK 3: ON PROGRESS -->
+                <div class="project-card wip-card reveal">
+                    <div class="wip-icon-box">
+                        <i class='bx bx-code-alt'></i>
                     </div>
-                    <div class="project-desc-wrap">
-                        <p class="project-desc">Merancang dan membangun prototipe portal informasi digital untuk inisiasi Himpunan Mahasiswa Program Studi Teknologi Rekayasa Komputer Politeknik Negeri Jember menggunakan HTML, CSS, dan JavaScript dengan struktur navigasi modern.</p>
-                        <button type="button" class="read-more-btn">Baca selengkapnya</button>
-                    </div>
+                    <span class="wip-badge"><span class="pulse-dot"></span> On Progress</span>
+                    <h3>COMING SOON</h3>
+                    <p class="wip-text">Proyek masih dalam tahap pengembangan UI/UX dan penyusunan struktur halaman. Preview & demo akan segera tersedia.</p>
                     <div class="project-actions">
-                        <a href="#contact" class="btn">Detail</a>
-                        <a href="https://github.com/hafiz11-art" target="_blank" class="repo-btn" aria-label="GitHub Repo"><i class='bx bxl-github'></i></a>
+                        <span class="btn btn-disabled">Coming Soon</span>
                     </div>
                 </div>
 
-                <div class="project-card reveal">
-                    <img src="https://placehold.co/400x300/080808/00ffff?text=Web+OSIS+PRASISDA" alt="Sistem Web & Admin OSIS PRASISDA">
-                    <h3>Web & Admin OSIS PRASISDA</h3>
-                    <div class="project-tags">
-                        <span>PHP</span>
-                        <span>MySQL</span>
-                        <span>Admin Panel</span>
+                <!-- PROYEK 4: ON PROGRESS -->
+                <div class="project-card wip-card reveal">
+                    <div class="wip-icon-box">
+                        <i class='bx bx-server'></i>
                     </div>
-                    <div class="project-desc-wrap">
-                        <p class="project-desc">Mengembangkan website profil organisasi beserta panel dashboard administrator berbasis PHP dan MySQL untuk mengelola publikasi kegiatan dan struktur kepengurusan OSIS SMKN 2 Jember secara dinamis.</p>
-                        <button type="button" class="read-more-btn">Baca selengkapnya</button>
-                    </div>
+                    <span class="wip-badge"><span class="pulse-dot"></span> On Progress</span>
+                    <h3>COMING SOON</h3>
+                    <p class="wip-text">Sistem informasi & dashboard admin sedang dalam proses penyempurnaan fitur backend. Segera dirilis.</p>
                     <div class="project-actions">
-                        <a href="#contact" class="btn">Detail</a>
-                        <a href="https://github.com/hafiz11-art" target="_blank" class="repo-btn" aria-label="GitHub Repo"><i class='bx bxl-github'></i></a>
+                        <span class="btn btn-disabled">Coming Soon</span>
                     </div>
                 </div>
             </div>
@@ -346,7 +338,71 @@
             </p>
         </footer>
 
-    </div> 
+    </div>
+
+    <!-- === MODAL POP-UP TABEL PROJEK TA (DI LUAR #main-content) === -->
+    <div id="ta-modal" class="project-modal" aria-hidden="true">
+        <div class="modal-backdrop" id="close-ta-backdrop"></div>
+        <div class="modal-box modal-table-box">
+            <table class="project-detail-table">
+                <thead>
+                    <tr>
+                        <th>
+                            <div class="modal-table-header">
+                                <div>
+                                    <span class="modal-badge"><i class='bx bx-microchip'></i> Tugas Akhir • Embedded System</span>
+                                    <h3>Sound-Activated Smart Lighting</h3>
+                                </div>
+                                <button type="button" class="modal-close-btn" id="close-ta-modal" aria-label="Tutup Modal">
+                                    <i class='bx bx-x'></i>
+                                </button>
+                            </div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- BARIS 1: DESKRIPSI PROYEK -->
+                    <tr>
+                        <td>
+                            <div class="table-section-label">
+                                <i class='bx bx-file-blank'></i> Deskripsi Proyek
+                            </div>
+                            <p class="modal-desc">
+                                Prototipe sistem kendali lampu otomatis berbasis tepukan tangan menggunakan <strong>Arduino Uno</strong> sebagai mikrokontroler utama, <strong>modul sensor suara KY-037</strong> (pin D2) sebagai pendeteksi sinyal akustik, serta <strong>modul relay 5V 1-channel</strong> (pin D4) untuk memutus dan menyambungkan arus lampu AC 5W. Sistem dilengkapi logika <em>debounce</em> berbasis <code>millis()</code> selama 5 detik agar lampu tidak berkedip akibat pantulan suara atau kebisingan sesaat.
+                            </p>
+                        </td>
+                    </tr>
+
+                    <!-- BARIS 2: VIDEO DEMONSTRASI -->
+                    <tr>
+                        <td>
+                            <div class="table-section-label">
+                                <i class='bx bx-play-circle'></i> Video Demonstrasi
+                            </div>
+                            <div class="modal-video-wrap">
+                                <video id="ta-demo-video" controls preload="metadata" poster="image/tugas TA.jpg">
+                                    <source src="video/demo-ta.mp4" type="video/mp4">
+                                    Browser kamu belum mendukung pemutar video HTML5.
+                                </video>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td>
+                            <div class="modal-footer">
+                                <a href="https://github.com/hafiz11-art" target="_blank" class="btn">
+                                    <i class='bx bxl-github'></i> Source Code di GitHub
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
     <script src="script.js"></script>
 </body>
 </html>
